@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learn React.js — The Modern Way</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+  <!-- Navbar -->
+  <nav class="bg-white shadow-md fixed w-full top-0 z-50">
+    <div class="max-w-6xl mx-auto px-6 py-3 flex justify-between items-center">
+      <h1 class="text-2xl font-bold text-blue-600">Learn React.js</h1>
+      <div class="space-x-6 text-gray-700 font-medium">
+        <a href="#setup" class="hover:text-blue-600">Setup</a>
+        <a href="#components" class="hover:text-blue-600">Components</a>
+        <a href="#props" class="hover:text-blue-600">Props</a>
+        <a href="#state" class="hover:text-blue-600">State</a>
+        <a href="#useeffect" class="hover:text-blue-600">useEffect</a>
+        <a href="#mainjsx" class="hover:text-blue-600">main.jsx</a>
+        <a href="#styling" class="hover:text-blue-600">Styling</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="pt-24 pb-16 text-center bg-gradient-to-br from-blue-50 to-white">
+    <h2 class="text-4xl font-bold text-blue-700 mb-4">Learn React.js — The Modern Way</h2>
+    <p class="text-lg text-gray-600 max-w-2xl mx-auto mb-6">
+      A beginner-friendly guide to mastering React.js — from setup to hooks. Learn by comparing plain JavaScript with React concepts step-by-step.
+    </p>
+    <a href="#setup" class="bg-blue-600 text-white px-6 py-3 rounded-lg shadow hover:bg-blue-700 transition">
+      🚀 Get Started
+    </a>
+  </section>
+
+  <!-- Section 1: Setting Up React with Vite -->
+  <section id="setup" class="max-w-4xl mx-auto px-6 py-12">
+    <h2 class="text-3xl font-semibold mb-4 text-blue-600">1. Setting Up React with Vite</h2>
+    <p class="text-gray-700 mb-4">
+      <strong>Vite</strong> is a super-fast modern build tool that makes creating React apps quick and easy.
+    </p>
+    <div class="bg-gray-900 text-green-300 p-4 rounded-lg font-mono text-sm mb-6">
+<pre><code># 1️⃣ Create a new React project
+npm create vite@latest my-react-app
+
+# 2️⃣ Choose "React" and "JavaScript"
+cd my-react-app
+
+# 3️⃣ Install dependencies
+npm install
+
+# 4️⃣ Start the dev server
+npm run dev</code></pre>
+    </div>
+  </section>
+
+  <!-- Section 2: Components -->
+  <section id="components" class="max-w-4xl mx-auto px-6 py-12">
+    <h2 class="text-3xl font-semibold mb-4 text-blue-600">2. Components: The Building Blocks of React</h2>
+    <p class="text-gray-700 mb-4">
+      Components are the <strong>core building blocks</strong> of React. They make your UI modular, reusable, and easier to maintain.
+    </p>
+    <h3 class="text-xl font-semibold text-gray-800 mt-6 mb-3">Why Components Matter</h3>
+    <ul class="list-disc ml-6 text-gray-700 space-y-1">
+      <li><strong>Reusability:</strong> Use the same UI part multiple times.</li>
+      <li><strong>Maintainability:</strong> Update one component without breaking others.</li>
+      <li><strong>Composition:</strong> Combine small components to build bigger ones.</li>
+    </ul>
+
+    <div class="bg-gray-900 text-green-300 p-4 rounded-lg font-mono text-sm mt-6">
+<pre><code>// Greeting.jsx
+function Greeting() {
+  return &lt;h1&gt;Hello, React Learner!&lt;/h1&gt;;
+}
+
+// App.jsx
+import Greeting from './Greeting';
+
+function App() {
+  return (
+    &lt;div&gt;
+      &lt;Greeting /&gt;
+      &lt;Greeting /&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+    </div>
+  </section>
+
+  <!-- Section 3: Props -->
+  <section id="props" class="max-w-4xl mx-auto px-6 py-12">
+    <h2 class="text-3xl font-semibold mb-4 text-blue-600">3. Props: Passing Data Between Components</h2>
+    <p class="text-gray-700 mb-4">
+      <strong>Props</strong> let you pass data from parent to child components, similar to function parameters.
+    </p>
+
+    <div class="bg-gray-900 text-green-300 p-4 rounded-lg font-mono text-sm mt-6">
+<pre><code>// Greeting.jsx
+function Greeting({ name }) {
+  return &lt;h2&gt;Hello, {name}!&lt;/h2&gt;;
+}
+
+// App.jsx
+function App() {
+  return (
+    &lt;div&gt;
+      &lt;Greeting name="Shihana" /&gt;
+      &lt;Greeting name="React Learner" /&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+    </div>
+  </section>
+
+  <!-- Section 4: State -->
+  <section id="state" class="max-w-4xl mx-auto px-6 py-12">
+    <h2 class="text-3xl font-semibold mb-4 text-blue-600">4. State: The Heartbeat of React</h2>
+    <p class="text-gray-700 mb-4">
+      <strong>State</strong> represents dynamic data that can change. Updating state automatically re-renders the UI.
+    </p>
+
+    <div class="bg-gray-900 text-green-300 p-4 rounded-lg font-mono text-sm">
+<pre><code>// Counter.jsx
+import { useState } from "react";
+
+function Counter() {
+  const [count, setCount] = useState(0);
+
+  return (
+    &lt;div&gt;
+      &lt;p&gt;Count: {count}&lt;/p&gt;
+      &lt;button onClick={() =&gt; setCount(count + 1)}&gt;Increment&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+    </div>
+  </section>
+
+  <!-- Section 5: useEffect -->
+  <section id="useeffect" class="max-w-4xl mx-auto px-6 py-12">
+    <h2 class="text-3xl font-semibold mb-4 text-blue-600">5. useEffect: Managing Side Effects</h2>
+    <p class="text-gray-700 mb-4">
+      The <strong>useEffect</strong> hook is used for running code after render — like fetching data or setting up subscriptions.
+    </p>
+
+    <div class="bg-gray-900 text-green-300 p-4 rounded-lg font-mono text-sm">
+<pre><code>// UserList.jsx
+import { useState, useEffect } from "react";
+
+function UserList() {
+  const [users, setUsers] = useState([]);
+
+  useEffect(() =&gt; {
+    fetch("https://jsonplaceholder.typicode.com/users")
+      .then((res) =&gt; res.json())
+      .then((data) =&gt; setUsers(data));
+  }, []);
+
+  return (
+    &lt;ul&gt;
+      {users.map((u) =&gt; (
+        &lt;li key={u.id}&gt;👤 {u.name}&lt;/li&gt;
+      ))}
+    &lt;/ul&gt;
+  );
+}</code></pre>
+    </div>
+  </section>
+
+  <!-- Section 6: Connecting Components with main.jsx -->
+  <section id="mainjsx" class="max-w-4xl mx-auto px-6 py-12">
+    <h2 class="text-3xl font-semibold mb-4 text-blue-600">6. Connecting Components with main.jsx</h2>
+
+    <p class="text-gray-700 mb-4">
+      In Vite + React, <code>main.jsx</code> is the entry point of your app. It tells React to render your root
+      component (usually <code>App.jsx</code>) into the HTML element with the ID <code>root</code>.
+    </p>
+
+    <div class="bg-gray-900 text-green-300 p-4 rounded-lg font-mono text-sm">
+<pre><code>// main.jsx
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import App from './App';
+import './index.css';
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  &lt;React.StrictMode&gt;
+    &lt;App /&gt;
+  &lt;/React.StrictMode&gt;
+);</code></pre>
+    </div>
+
+    <p class="text-gray-700 mt-4">
+      The <code>ReactDOM.createRoot()</code> method connects React to the <code>div id="root"</code> in your <code>index.html</code>.
+    </p>
+  </section>
+
+  <!-- Section 7: Styling Components -->
+  <section id="styling" class="max-w-4xl mx-auto px-6 py-12">
+    <h2 class="text-3xl font-semibold mb-4 text-blue-600">7. Styling Components</h2>
+
+    <p class="text-gray-700 mb-4">
+      You can style React components in multiple ways — <strong>inline styles</strong>, <strong>external CSS</strong>,
+      or <strong>TailwindCSS</strong>.
+    </p>
+
+    <h3 class="text-xl font-semibold mt-4 mb-2">1️⃣ Inline Styles</h3>
+    <div class="bg-gray-900 text-green-300 p-4 rounded-lg font-mono text-sm">
+<pre><code>// InlineStyle.jsx
+function InlineStyle() {
+  const style = { color: 'blue', backgroundColor: 'lightyellow', padding: '10px' };
+  return &lt;h3 style={style}&gt;Hello with Inline Styles&lt;/h3&gt;;
+}</code></pre>
+    </div>
+
+    <h3 class="text-xl font-semibold mt-4 mb-2">2️⃣ External CSS</h3>
+    <div class="bg-gray-900 text-green-300 p-4 rounded-lg font-mono text-sm">
+<pre><code>/* Card.css */
+.card {
+  border: 2px solid blue;
+  border-radius: 8px;
+  padding: 10px;
+  background-color: #f0f8ff;
+}
+
+/* Card.jsx */
+import './Card.css';
+
+function Card() {
+  return &lt;div className="card"&gt;Styled with external CSS&lt;/div&gt;;
+}</code></pre>
+    </div>
+
+    <h3 class="text-xl font-semibold mt-4 mb-2">3️⃣ TailwindCSS</h3>
+    <div class="bg-gray-900 text-green-300 p-4 rounded-lg font-mono text-sm">
+<pre><code>// TailwindStyle.jsx
+function TailwindStyle() {
+  return (
+    &lt;button className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"&gt;
+      Tailwind Styled Button
+    &lt;/button&gt;
+  );
+}</code></pre>
+    </div>
+
+    <p class="text-gray-700 mt-4">
+      TailwindCSS is the easiest and most powerful for styling React apps quickly — no extra CSS files needed.
+    </p>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-blue-600 text-white text-center py-6 mt-12">
+    <p>Made with ❤️ by rejath — Learn React the Modern Way (2025)</p>
+  </footer>
+
+</body>
+</html>
